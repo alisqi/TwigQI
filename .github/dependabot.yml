@@ -1,0 +1,36 @@
+# Security updates only (TR-729).
+# open-pull-requests-limit: 0 turns off version-update PRs; Dependabot security
+# updates are not affected by this limit and keep being opened.
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    labels:
+      - dependencies
+      - security
+    commit-message:
+      prefix: "Security"
+    groups:
+      composer-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    labels:
+      - dependencies
+      - security
+    commit-message:
+      prefix: "CI"
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
