@@ -17,7 +17,7 @@ class BadArgumentCountInMacroCall extends MacroReferenceVisitor
     {
         $location = new NodeLocation($node);
         
-        $macroName = substr($node->getAttribute('name'), strlen('macro_'));
+        $macroName = $node->getAttribute('name');
         try {
             $signature = $this->createSignature($macroName);
         } catch (\InvalidArgumentException) {

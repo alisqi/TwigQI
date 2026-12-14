@@ -6,13 +6,14 @@ namespace AlisQI\TwigQI\Inspection;
 
 use AlisQI\TwigQI\Helper\MacroReferenceVisitor;
 use AlisQI\TwigQI\Helper\NodeLocation;
+use Twig\Node\Expression\ConstantExpression;
 use Twig\Node\Expression\MacroReferenceExpression;
 
 class InvalidNamedMacroArgument extends MacroReferenceVisitor
 {
     protected function checkReference(MacroReferenceExpression $node): void
     {
-        $macroName = substr($node->getAttribute('name'), strlen('macro_'));
+        $macroName = $node->getAttribute('name');
         try {
             $signature = $this->createSignature($macroName);
         } catch (\InvalidArgumentException $e) {
@@ -50,7 +51,8 @@ class InvalidNamedMacroArgument extends MacroReferenceVisitor
     {
         $invalidArguments = [];
         foreach ($reference->getNode('arguments')->getKeyValuePairs() as ['key' => $key]) {
-            $name = $key->getAttribute('name');
+            // named arguments have a ConstantExpression key; positional ones a variable with an int name
+            $name = $key instanceof ConstantExpression ? $key->getAttribute('value') : $key->getAttribute('name');
 
             if (!is_int($name)) { // not a positional argument (and therefore named)
                 if (!in_array($name, $signature, true)) {

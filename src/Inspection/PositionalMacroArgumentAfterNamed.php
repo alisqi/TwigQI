@@ -7,6 +7,7 @@ namespace AlisQI\TwigQI\Inspection;
 use AlisQI\TwigQI\Helper\NodeLocation;
 use Psr\Log\LoggerInterface;
 use Twig\Environment;
+use Twig\Node\Expression\ConstantExpression;
 use Twig\Node\Expression\MacroReferenceExpression;
 use Twig\Node\Node;
 use Twig\NodeVisitor\NodeVisitorInterface;
@@ -35,7 +36,8 @@ class PositionalMacroArgumentAfterNamed implements NodeVisitorInterface
     {
         $namedArgumentEncountered = false;
         foreach ($node->getNode('arguments')->getKeyValuePairs() as ['key' => $key]) {
-            $name = $key->getAttribute('name');
+            // named arguments have a ConstantExpression key; positional ones a variable with an int name
+            $name = $key instanceof ConstantExpression ? $key->getAttribute('value') : $key->getAttribute('name');
 
             if (is_int($name)) {
                 if ($namedArgumentEncountered) {
