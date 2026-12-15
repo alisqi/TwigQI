@@ -1,5 +1,10 @@
-> [!WARNING]
-> This package is abandoned and no longer maintained! Consider [TwigStan](https://github.com/twigstan/twigstan) as an alternative.
+> [!IMPORTANT]
+> **Security updates only.** This repository is maintained solely to keep TwigQI's
+> dependencies (including Twig) on secure versions. No new features or bug fixes
+> are planned.
+>
+> Issues and pull requests from outside AlisQI are not accepted. To report a
+> security vulnerability, use [private vulnerability reporting](https://github.com/alisqi/TwigQI/security/advisories/new).
 
 # TwigQI: Static code analysis for Twig templates
 
@@ -11,8 +16,6 @@
 Twig Quality Inspections is an extension to the [Twig templating](https://github.com/twigphp/Twig) engine
 which adds static analysis (i.e., compile-time) inspections and runtime assertions to increase templates' quality.
 See the [inspections section](#Inspections) below for details.
-
-
 
 The two intended use cases are:
 * Add the extension to the `Twig\Environment` during development
