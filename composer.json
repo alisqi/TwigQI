@@ -6,6 +6,9 @@
     "authors": [
         {
             "name": "Jeroen Versteeg"
+        },
+        {
+            "name": "Daniëlle Suurlant"
         }
     ],
     "version": "3.1.3",
